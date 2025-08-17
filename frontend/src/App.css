@@ -1,42 +1,288 @@
-#root {
-  max-width: 1280px;
+/* App chrome */
+:root {
+  --bg: #0b1220;
+  --card: #0f1724;
+  --muted: #8da6c3;
+  --border: #233049;
+  --pill: #1b2940;
+  --pill-border: #36517a;
+  --text: #e8eef7;
+}
+
+.container {
+  /* Wider page; will scale nicely up to large desktops */
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  padding: 24px 24px 40px;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.logo { font-size: 40px; line-height: 1; }
+h1 { margin: 0; font-size: 48px; }
+.subtitle { color: var(--muted); margin: 4px 0 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 12px; margin: 12px 0 18px; }
+.tab {
+  background: #1b2636;
+  color: #cfe1ff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #2a364a;
+  cursor: pointer;
 }
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.tab.active {
+  background: linear-gradient(180deg, #2b3e5a, #223146);
+  border-color: #385074;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
+/* Card */
 .card {
-  padding: 2em;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+}
+.card-header {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+}
+.card-header h2 { margin: 0; font-size: 32px; }
+.disclaimer { color: var(--muted); margin-top: 6px; }
+
+/* Form layout */
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* 2-column grid that can expand; items may span both columns with .span-2 */
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.span-2 { grid-column: 1 / -1; }
+
+@media (max-width: 900px) {
+  .row { grid-template-columns: 1fr; }
 }
 
-.read-the-docs {
-  color: #888;
+/* Fields */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 0.95rem; color: #dbe7ff; }
+
+.field input[type="text"],
+.field input[type="number"] {
+  background: #111a2a;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+/* ---- Range slider with left-side fill ---- */
+.field input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  outline: none;
+  /* Two layers: 
+     1) blue fill up to --sx 
+     2) dark base track after that */
+  background:
+    linear-gradient(#5c8dff 0 0) 0 / var(--sx, 0%) 100% no-repeat,
+    #20324a;
+}
+
+/* Track (WebKit browsers) */
+.field input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: transparent; /* we already paint background on input */
+}
+
+/* Thumb (WebKit browsers) */
+.field input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #5c8dff;
+  border: 2px solid #cfe1ff;
+  cursor: pointer;
+  margin-top: -5px; /* centers thumb */
+  box-shadow: 0 0 0 4px rgba(92,141,255,.2);
+}
+
+/* Firefox track */
+.field input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #20324a;
+}
+
+/* Firefox filled portion */
+.field input[type="range"]::-moz-range-progress {
+  height: 8px;
+  border-radius: 999px 0 0 999px;
+  background: #5c8dff;
+}
+
+/* Thumb (Firefox) */
+.field input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #5c8dff;
+  border: 2px solid #cfe1ff;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(92,141,255,.2);
+}
+
+/* Focus effect */
+.field input[type="range"]:focus::-webkit-slider-thumb,
+.field input[type="range"]:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 6px rgba(92,141,255,.25);
+}
+
+
+/* Chrome/Edge/Safari track override to keep rounded look */
+.field input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: transparent; /* gradient applied on input itself */
+}
+
+/* Thumb - WebKit */
+.field input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  background: #5c8dff;
+  border-radius: 50%;
+  border: 2px solid #cfe1ff;
+  cursor: pointer;
+  margin-top: -5px; /* centers thumb */
+  box-shadow: 0 0 0 4px rgba(92,141,255,.2);
+}
+
+/* Firefox track & progress */
+.field input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #20324a;
+}
+.field input[type="range"]::-moz-range-progress {
+  height: 8px;
+  border-radius: 999px 0 0 999px;
+  background: #5c8dff;
+}
+
+/* Thumb - Firefox */
+.field input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px;
+  background: #5c8dff;
+  border-radius: 50%;
+  border: 2px solid #cfe1ff;
+  cursor: pointer;
+}
+
+/* Focus ring */
+.field input[type="range"]:focus::-webkit-slider-thumb,
+.field input[type="range"]:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 6px rgba(92,141,255,.25);
+}
+
+/* Checkbox row */
+.checkbox-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: #111a2a;
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+.checkbox-row input[type="checkbox"] { transform: scale(1.2); }
+
+/* Result section (below the form) */
+.result-card {
+  margin-top: 20px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.result .r-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 10px 0;
+}
+.result .label { color: var(--muted); }
+.result .value { font-weight: 600; }
+.explanations ul { margin-top: 6px; padding-left: 18px; }
+
+/* Pills / buttons / badges */
+.value-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  background: var(--pill);
+  border: 1px solid var(--pill-border);
+  color: #cfe1ff;
+}
+
+.actions { display: flex; gap: 10px; }
+.btn {
+  background: linear-gradient(180deg, #4b78ff, #355ad9);
+  border: 1px solid #5a7de0;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.badge { padding: 6px 10px; border-radius: 999px; font-weight: 600; }
+.badge.emergency { background: #4a1d25; color: #ffb3b3; border: 1px solid #e36f6f; }
+.badge.urgent { background: #2a3720; color: #c8f5a1; border: 1px solid #7ac06a; }
+.badge.routine { background: #1a3446; color: #a5d6ff; border: 1px solid #4f84b8; }
+
+.error { color: #ffb3b3; }
+.muted { color: var(--muted); }
+
+/* Booking panel tweaks (uses your existing component) */
+.booking-container {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+}
+.booking-container h2 { margin-top: 0; }
+.booking-container label { display:block; margin: 10px 0 6px; color:#dbe7ff; }
+.booking-container input,
+.booking-container select {
+  width: 100%;
+  background: #111a2a;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.booking-container button {
+  margin-top: 16px;
+  background: linear-gradient(180deg, #4b78ff, #355ad9);
+  border: 1px solid #5a7de0;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
 }
